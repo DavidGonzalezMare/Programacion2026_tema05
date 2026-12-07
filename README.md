@@ -86,7 +86,7 @@ nombreVector[índice]
 
 Importante tener en cuenta que los elementos de un vector en Visual C# van desde **0 al número de elementos - 1**. Es decir, un vector de tamaño 10 tiene los elementos **0, 1, 2, 3, 4, 5, 6, 7, 8 y 9**.
 
-Existe una función `Length` que nos devuelve el número de elementos que tiene el vector. En el caso anterior nos devolvería 10.
+Existe una propiedad `Length` que nos devuelve el número de elementos que tiene el vector. En el caso anterior nos devolvería 10.
 
 <br>
 
@@ -113,7 +113,7 @@ for (i = 0; i < Tam; i++)
 ``` 
 <br>
 
-Debemos tener en cuenta que a la hora de recorrer los elementos del vector podemos utilizar `Tam` que es la constante que nos indica el tamaño del vector o bien `vector.Length()`. 
+Debemos tener en cuenta que a la hora de recorrer los elementos del vector podemos utilizar `Tam` que es la constante que nos indica el tamaño del vector o bien la propiedad `vector.Length`. 
 
 <br>
 
@@ -171,7 +171,7 @@ private void btnMostrar_Click(object sender, EventArgs e)
 
 **Nota:** Notemos que en este y ejemplos posteriores **el vector se declara fuera de los botones**. Esto es así porque leemos el vector en un botón y lo mostramos en otro. Si lo declaráramos dentro del botón su ámbito de utilización sería ese botón y por tanto no podríamos acceder a él desde el botón de escritura. 
 
-Sin embargo, en las funciones de `leerVector` y `mostrarVector` es importante que **pasemos por parámetros el vector** que queremos utilizar.
+Sin embargo, en las funciones de `LeerVector` y `MostrarVector` es importante que **pasemos por parámetros el vector** que queremos utilizar.
 
 <br>
 
@@ -612,7 +612,7 @@ Vamos a realizar un pequeño ejemplo en el que, repasemos y ampliemos algunos de
 
 Vamos a realizar un programa en Consola el que leamos los nombres y notas de un grupo de 10 alumnos. 
 
-Tendremos un menú que nos permitirá introducir los datos, mostrarlos, buscar un alumno y ordenar los vectores alfabéticamente o bien por notas de mayor a menor.
+Tendremos un menú que nos permitirá introducir los datos, mostrarlos, buscar un alumno y ordenar los vectores alfabéticamente o bien por notas de menor a mayor.
 
 Las funciones las vamos a realizar en una clase estática y luego veremos el programa principal:
 
@@ -792,7 +792,7 @@ Y este sería el programa principal de consola:
 static void Main(string[] args)
 {
     // Definimos y creamos los vectores.
-    const int Tam = 4;
+    const int Tam = 10;
     string[] vectorAlumnos = new string[Tam];
     int [] vectorNotas = new int[Tam];
 
@@ -858,7 +858,7 @@ Entre otras cosas nos va a permitir trabajar con **listas de datos dinámicas**,
 - Añadir y quitar elementos dinámicamente.
   
 - Buscar, ordenar y transformar.
-- 
+  
 Internamente es un **array dinámico**: cuando se llena, crea un array más grande y copia los elementos.
 
 Los objetos de tipo colección creados con esta clase son del mismo tipo, pero a diferencia de los arrays el número de elementos puede modificarse dinámicamente. 
@@ -1063,7 +1063,7 @@ El código correspondiente será el siguiente:
 
 List<string> listaNombres = new List<string>();
 
-private string mostrarNombres(List<string> listaNombres)
+private string MostrarNombres(List<string> listaNombres)
 {
     string texto = "Lista de nombres:\n";
     int pos = 0;
@@ -1083,12 +1083,12 @@ private void btnAnadir_Click(object sender, EventArgs e)
 
     listaNombres.Add(nombre);
 
-    lblNombres.Text = mostrarNombres(listaNombres);
+    lblNombres.Text = MostrarNombres(listaNombres);
 }
 
 private void btnMostrar_Click(object sender, EventArgs e)
 {
-    MessageBox.Show(mostrarNombres(listaNombres));
+    MessageBox.Show(MostrarNombres(listaNombres));
 }
 
 private void btnMostrarPosicion_Click(object sender, EventArgs e)
@@ -1129,14 +1129,14 @@ private void btnInsertar_Click(object sender, EventArgs e)
         }
     }
 
-    lblNombres.Text = mostrarNombres(listaNombres);
+    lblNombres.Text = MostrarNombres(listaNombres);
 }
 
 private void btnOrdenar_Click(object sender, EventArgs e)
 {
     listaNombres.Sort();
 
-    lblNombres.Text = mostrarNombres(listaNombres);
+    lblNombres.Text = MostrarNombres(listaNombres);
 }
 
 private void btnEliminarNombre_Click(object sender, EventArgs e)
@@ -1145,7 +1145,7 @@ private void btnEliminarNombre_Click(object sender, EventArgs e)
 
     if (listaNombres.Remove(nombre))
     {
-        lblNombres.Text = mostrarNombres(listaNombres);
+        lblNombres.Text = MostrarNombres(listaNombres);
     }
     else
     {
@@ -1163,7 +1163,7 @@ private void btnEliminarPosicion_Click(object sender, EventArgs e)
         {
             listaNombres.RemoveAt(pos);
 
-            lblNombres.Text = mostrarNombres(listaNombres);
+            lblNombres.Text = MostrarNombres(listaNombres);
         }
         else
         {
@@ -1192,7 +1192,7 @@ private void btnEliminarTodos_Click(object sender, EventArgs e)
 {
     listaNombres.Clear();
 
-    lblNombres.Text = mostrarNombres(listaNombres);
+    lblNombres.Text = MostrarNombres(listaNombres);
 }
 ```
 
