@@ -3,7 +3,7 @@
 <br>
 <br>
 
-# Tema 6. Colecciones de Datos 
+# Tema 5. Colecciones de Datos 
 
 [*1.	Introducción*](#_apartado1)
 
